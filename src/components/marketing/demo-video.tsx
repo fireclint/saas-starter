@@ -38,6 +38,6 @@ export function DemoVideo() {
 }
 
 /** The little crosses film crews tape onto a green screen. */
-const TRACKING_MARKS = `url("data:image/svg+xml,${encodeURIComponent(
+export const TRACKING_MARKS = `url("data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 43v14M43 50h14" stroke="#008a32" stroke-width="2.5"/></svg>`,
 )}")`;

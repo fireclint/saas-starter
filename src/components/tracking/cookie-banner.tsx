@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { anyTracking } from "@/config/services";
 import { getConsent, saveConsent, subscribeToConsent } from "@/lib/tracking/client";
@@ -21,6 +22,8 @@ export function CookieBanner() {
   const consent = useSyncExternalStore(subscribeToConsent, getConsent, () => null);
   const [open, setOpen] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  // The setup guide is only for you, so it can wait until you open your site.
+  const isGuide = usePathname() === "/guide";
 
   useEffect(() => {
     const show = () => {
@@ -32,7 +35,7 @@ export function CookieBanner() {
   }, []);
 
   const mustAsk = anyTracking && consent?.ask;
-  if (!consent || !(mustAsk || open)) return null;
+  if (!consent || isGuide || !(mustAsk || open)) return null;
 
   const save = (choice: Consent) => {
     saveConsent(choice);

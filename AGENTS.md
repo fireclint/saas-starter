@@ -2,7 +2,7 @@
 
 A small SaaS app: Next.js 16, Supabase, Stripe, Resend, Claude, GA4, Meta and PostHog. The owner may be new to code, so explain things in plain words and do the technical parts for them.
 
-To set the app up or connect a service, follow SETUP.md.
+To set the app up or connect a service, follow SETUP.md. The owner can read the same guide at http://localhost:3000/guide.
 
 ## Never
 
@@ -33,6 +33,7 @@ To set the app up or connect a service, follow SETUP.md.
 | `src/app/(auth)`, `src/app/auth` | Login pages, and where login links arrive |
 | `src/app/dashboard` | Pages for people who are logged in |
 | `src/app/api` | AI, Stripe's messages, tracking |
+| `src/app/guide`, `src/components/guide` | SETUP.md as a page, only while `npm run dev` runs. To change its words, change SETUP.md. |
 | `src/lib/billing` | Checkout, plans, keeping up with Stripe |
 | `src/lib/tracking` | Events and cookie rules |
 | `src/components/ui` | shadcn/ui parts. Add more with `npx shadcn@latest add` |

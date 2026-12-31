@@ -49,8 +49,14 @@ function ConnectSupabase() {
       <AuthTitle>Connect Supabase first</AuthTitle>
       <p>Login needs Supabase, and it isn&apos;t connected yet.</p>
       <p>
-        Ask your AI to <b className="font-semibold">connect Supabase</b>, or follow step 3 in
-        SETUP.md. It&apos;s free.
+        Ask your AI to <b className="font-semibold">connect Supabase</b>, or follow{" "}
+        <Link
+          href="/guide#step-3-login-database-and-files"
+          className="font-medium underline underline-offset-4"
+        >
+          step 3 in the setup guide
+        </Link>
+        . It&apos;s free.
       </p>
     </div>
   );

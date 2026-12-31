@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { XIcon } from "lucide-react";
 import { cn } from "cn";
+import { LinkButton } from "@/components/link-button";
 import { Button } from "@/components/ui/button";
 import {
   getConsent,
@@ -30,6 +32,9 @@ export function DevPanel({
   const [open, setOpen] = useState(false);
   const on = services.filter((service) => service.state !== "off").length;
 
+  // The guide already shows what's on.
+  if (usePathname() === "/guide") return null;
+
   if (!open) {
     return (
       <button
@@ -54,6 +59,9 @@ export function DevPanel({
         </Button>
       </header>
       <div className="overflow-y-auto overscroll-contain px-4 py-3">
+        <LinkButton href="/guide" size="sm" className="mb-4 w-full">
+          Open the setup guide
+        </LinkButton>
         <Services services={services} />
         <p className="mt-3 text-muted-foreground">
           {placeholders === 0
@@ -75,7 +83,12 @@ function Services({ services }: { services: ServiceStatus[] }) {
       {services.map((service) => (
         <li key={service.name} className="flex justify-between gap-4">
           <span>
-            <span className="font-medium">{service.name}</span>{" "}
+            <a
+              href={`/guide#${service.guide}`}
+              className="font-medium underline-offset-2 hover:underline"
+            >
+              {service.name}
+            </a>{" "}
             <span className="text-muted-foreground">{service.does}</span>
           </span>
           <span className={cn("shrink-0", service.state === "off" && "text-muted-foreground")}>

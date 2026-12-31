@@ -4,7 +4,7 @@ A subscription web app with the boring parts already done: login, payments, a da
 
 ## Start here
 
-You need [Node.js](https://nodejs.org) (take the version marked LTS) and [Claude Code](https://claude.com/claude-code).
+You need [Node.js](https://nodejs.org) (take the version marked LTS) and [Claude Code](https://claude.com/claude-code). Node.js is the free program that runs Next.js on your computer. You install it once, and there's no separate server to set up.
 
 1. Open a terminal and copy this template to your computer. Change `my-app` to your app's name:
 
@@ -21,6 +21,8 @@ You need [Node.js](https://nodejs.org) (take the version marked LTS) and [Claude
    ```
 
 Claude sets everything up with you, one step at a time. You can stop whenever you like. Type `/get-started` again to pick up where you left off.
+
+Once the app is running, open http://localhost:3000/guide to follow along. It's the whole guide on one page, with copy buttons and a live view of what's switched on.
 
 It runs on your computer without any accounts. Each service stays off until you add its key, so you can start with nothing and switch things on as you need them.
 

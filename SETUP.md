@@ -9,7 +9,7 @@
 | Step | What you get | What you need |
 | --- | --- | --- |
 | [1](#step-1-run-it-on-your-computer) | The app running on your computer | Node.js |
-| [2](#step-2-make-it-yours) | Your name, words, price and color | Nothing |
+| [2](#step-2-make-it-yours) | Your name, words, price and color | Nothing new |
 | [3](#step-3-login-database-and-files) | Login, a database and file uploads | Supabase |
 | [4](#step-4-pretend-payments) | Test payments | Stripe |
 | [5](#step-5-put-it-online) | Your site online | GitHub, Vercel and a domain |
@@ -17,22 +17,7 @@
 | [7](#step-7-real-payments) | Real payments | Vercel Pro and a finished Stripe account |
 | [Extras](#extras) | AI writer, visitor numbers, ad tracking, A/B tests, bot protection, Google login | Whichever you want |
 
-Steps 1 to 4 cost nothing. You can stop after any step and pick it up later. `npm run check` tells you what works and what doesn't.
-
-## What it costs
-
-Prices from December 2026. They change, so check the links.
-
-| | Free | Paid |
-| --- | --- | --- |
-| [Vercel](https://vercel.com/pricing) puts your site online | Only for projects that don't make money | $20 a month. [Their terms](https://vercel.com/legal/terms) ask for this before you charge customers. |
-| [Supabase](https://supabase.com/pricing) runs login and data | 2 projects, which pause after a week without use | From $25 a month |
-| A domain | | Usually $10 to $20 a year |
-| [Stripe](https://stripe.com/pricing) takes payments | No monthly fee | 2.9% + 30¢ for each US card payment, plus 0.7% because it's a subscription |
-| [Resend](https://resend.com/pricing) sends emails | 3,000 a month, up to 100 a day | From $20 a month |
-| [Claude](https://claude.com/pricing) writes the ad scripts | | About 12¢ a script at most |
-| [PostHog](https://posthog.com/pricing) does A/B tests and recordings | 1 million events and 5,000 recordings a month | Pay for what you use |
-| Google Analytics, Meta tracking, Turnstile | Free | |
+Steps 1 to 4 cost nothing. Here's [what the rest costs](#what-it-costs). You can stop after any step and pick it up later. `npm run check` tells you what works and what doesn't.
 
 ## If you're the AI
 
@@ -45,6 +30,8 @@ You're helping someone who may never have used a terminal. Do the work for them 
 5. **Ask first** before anything that costs money, takes real payments or puts something online.
 6. **Never make up** reviews, customer numbers, results or guarantees for their site.
 7. **Dashboards change.** If a button isn't where this guide says, ask what they see instead of guessing.
+8. **The examples are examples.** Barkbook is a made-up app. Never use its words, or the fake keys, in theirs.
+9. **They can follow along.** Once the app runs, tell them about http://localhost:3000/guide. It shows this file as a page, with what's switched on.
 
 ---
 
@@ -63,7 +50,20 @@ You're helping someone who may never have used a terminal. Do the work for them 
    npm run check
    ```
 
-   The first time, this also makes `.env.local`, the file where your keys will go. It's blank for now, and blank means off.
+   You should see something like this. A ✓ works, a ○ is worth knowing, and a ✗ needs fixing.
+
+   ```text What you'll see
+   Your app
+     ✓ Node 24.11.1
+     ○ 30 placeholders left in src/config/site.ts and src/config/landing.ts
+         They're the words in [[double brackets]].
+
+   Switched off: Supabase, Stripe, Resend, Claude, Google Analytics, Meta, PostHog, Turnstile. That's fine. Add a key to turn one on.
+
+   Nothing is broken. The ○ lines are worth reading.
+   ```
+
+   The first time, this also makes `.env.local`, the file where your keys will go. It's blank for now, and blank means off. To open it later, run `open -t .env.local` on a Mac or `notepad .env.local` on Windows.
 4. Start the app, and leave it running:
 
    ```bash
@@ -71,12 +71,13 @@ You're helping someone who may never have used a terminal. Do the work for them 
    ```
 
 5. Open http://localhost:3000
+6. Keep http://localhost:3000/guide open in another tab. It's this guide with a menu, copy buttons and a live view of what's switched on.
 
 **Done when** you see a page with green words on it. Green means it's waiting for your words. The **Setup** button in the corner shows what's switched on. Only you can see that button.
 
 ## Step 2. Make it yours
 
-For the AI: ask these one at a time, then write the words and show them the page.
+Answer these first:
 
 1. What's your app called, and what does it do?
 2. Who is it for? What do they do today, and what do they hate about it?
@@ -84,6 +85,10 @@ For the AI: ask these one at a time, then write the words and show them the page
 4. Which business name and support email should the site show?
 5. Do you have a brand color? Do you want it light or dark?
 6. Do you have a short video of your product?
+
+For the AI: ask these one at a time, then write the words and show them the page.
+
+Then put your answers in these files:
 
 | What | Where it goes |
 | --- | --- |
@@ -93,6 +98,24 @@ For the AI: ask these one at a time, then write the words and show them the page
 | Light, dark or automatic | `theme` in `src/config/site.ts` |
 | Video | Save it as `public/demo.mp4`, then set `video` in `src/config/landing.ts`. Keep it under 20 MB so your page loads fast. GitHub refuses files over 100 MB. |
 | Privacy policy and terms | The two pages in `src/app/(marketing)`. They're a starting point, not legal advice. |
+
+Here's how it looks for Barkbook, a made-up app for dog groomers. Everything in `[[double brackets]]` gets replaced, brackets included.
+
+```ts Before, in src/config/landing.ts
+a: "[[What people get]] without [[what they hate doing]]",
+```
+
+```ts After
+a: "A full grooming calendar without the phone tag",
+```
+
+The name and description work the same way:
+
+```ts src/config/site.ts
+name: "Barkbook",
+description: "Online booking for dog groomers who are tired of phone tag.",
+supportEmail: "hello@barkbook.example",
+```
 
 The dashboard comes with a working example: an AI that writes video ad scripts. Keep it, or [swap it for your own idea](#build-your-own-feature).
 
@@ -111,11 +134,28 @@ The dashboard comes with a working example: an AI that writes video ad scripts. 
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Same window. Starts with `sb_publishable_`. |
    | `SUPABASE_SECRET_KEY` | [API keys](https://supabase.com/dashboard/project/_/settings/api-keys). Starts with `sb_secret_`. |
 
+   Paste each value right after the `=`, with no spaces or quotes. Then save the file.
+
+   ```ini Example of .env.local
+   NEXT_PUBLIC_SUPABASE_URL=https://abcdefgh.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   SUPABASE_SECRET_KEY=sb_secret_...
+   ```
+
 3. Create the tables. Copy everything in `supabase/migrations/20260101000000_init.sql`, paste it into a [new query](https://supabase.com/dashboard/project/_/sql/new) and press **Run**. If Supabase shows a warning first, run it anyway: the file switches on the protection it warns about. "Success. No rows returned" means it worked. Run it only once.
 
    For the AI: put the file on their clipboard so they only have to paste. Mac: `pbcopy < supabase/migrations/20260101000000_init.sql`. Windows: `Get-Content supabase/migrations/20260101000000_init.sql | Set-Clipboard`.
 
-4. Run `npm run check`.
+4. Run `npm run check`. Supabase should now say:
+
+   ```text What you'll see
+   Supabase
+     ✓ Connected to your project
+     ✓ Your database tables are there
+     ✓ Strangers can't read your customers' data
+     ✓ File storage is private
+   ```
+
 5. Sign up at http://localhost:3000/signup **with the email address of your Supabase account**. Until step 6, Supabase only sends emails to its own project's team, and only two an hour.
 6. Open the link in that email, in the same browser you signed up in.
 
@@ -130,6 +170,17 @@ The dashboard comes with a working example: an AI that writes video ad scripts. 
 
    ```bash
    npm run stripe:setup
+   ```
+
+   ```text What you'll see
+   Setting up Stripe in test mode
+
+     Created the plan "Barkbook Pro"
+     Created the price $19 a month
+     Created the price $190 a year
+     The billing page for customers is ready
+
+   Stripe is ready.
    ```
 
 5. Let Stripe reach your computer. Run this in a second terminal and leave it open while you test:
@@ -188,6 +239,14 @@ Want a free trial? Set `trialDays` in the same file. Everyone gets one, and thei
    npm run check:live
    ```
 
+   ```text What you'll see
+   Your live site
+     ✓ https://yourapp.com is online
+     ✓ People can log in
+     ✓ Your site hears Stripe
+     ✓ Login emails lead back to your live site
+   ```
+
 9. On your live site, log in and buy your plan with the test card from step 4.
 
 **Done when** `npm run check:live` has no ✗ and your live site says you're on Pro.
@@ -203,7 +262,13 @@ From now on:
 Until you do this, nobody but you can sign up, because Supabase's own email only reaches your team. [Resend](https://resend.com) sends your emails from your own address. You need the domain from step 5.
 
 1. Make an account. Under [Domains](https://resend.com/domains), add your domain. Resend shows you a few records. Add them where you manage your domain, and wait until Resend says **Verified**.
-2. Under [API keys](https://resend.com/api-keys), make a key. In both `.env.local` and `.env.live`, set `RESEND_API_KEY` to it and `EMAIL_FROM` to something like `Your App <hello@yourapp.com>`.
+2. Under [API keys](https://resend.com/api-keys), make a key. In both `.env.local` and `.env.live`, set `RESEND_API_KEY` to it and `EMAIL_FROM` to the address your emails should come from.
+
+   ```ini Example of .env.local and .env.live
+   RESEND_API_KEY=re_...
+   EMAIL_FROM=Your App <hello@yourapp.com>
+   ```
+
 3. Let Supabase use Resend. Open [Integrations](https://resend.com/settings/integrations) in Resend, press **Connect to Supabase**, and follow it until you've pressed **Configure SMTP Integration**.
 4. Supabase still only sends about 30 emails an hour. Raise that under [Rate Limits](https://supabase.com/dashboard/project/_/auth/rate-limits). 100 is what Resend sends for free in a day.
 5. Use the emails that come with this template. Their links work on any device and go straight to your site. In [Email Templates](https://supabase.com/dashboard/project/_/auth/templates), open each one, change the subject, and replace the message with the file:
@@ -254,6 +319,11 @@ Claude writes the scripts in the dashboard.
 1. Make an account at [platform.claude.com](https://platform.claude.com). It's separate from a claude.ai login. Add some credit under Billing.
 2. Set a [monthly spend limit](https://platform.claude.com/spending/spend-limits), so a mistake can't cost you more than that.
 3. Create an [API key](https://platform.claude.com/keys/api-keys) and put it in `ANTHROPIC_API_KEY`.
+
+   ```ini Example of .env.local
+   ANTHROPIC_API_KEY=sk-ant-...
+   ```
+
 4. Write a script at http://localhost:3000/dashboard/scripts
 
 How many scripts each plan gets, and which Claude model writes them, is in `src/config/site.ts`. Anthropic keeps what people type for 30 days with this model. Your privacy policy already says so.
@@ -264,6 +334,12 @@ Shows how many people visit, where they come from and how many sign up or buy.
 
 1. In [Google Analytics](https://analytics.google.com), open **Admin** and create a property. Then open **Data streams**, add a **Web** stream with your address, and copy the measurement ID into `NEXT_PUBLIC_GA4_ID`. It starts with `G-`.
 2. On the same page, open **Measurement Protocol API secrets**, create one, and put it in `GA4_API_SECRET`. Now sales count even if someone closes the page early.
+
+   ```ini Example of .env.local
+   NEXT_PUBLIC_GA4_ID=G-XXXXXXXXXX
+   GA4_API_SECRET=...
+   ```
+
 3. Open your site, accept cookies, and look at **Reports > Realtime**. You should see yourself.
 
 It counts `sign_up`, `begin_checkout`, `purchase` and `start_trial`.
@@ -275,6 +351,13 @@ Tells Facebook and Instagram which ads bring customers. Your server reports sale
 1. In [Events Manager](https://business.facebook.com/events_manager), connect a new data source, choose **Web**, and set it up yourself (**manually**). Copy the ID, a long number, into `NEXT_PUBLIC_META_PIXEL_ID`.
 2. Open **Settings**, find **Conversions API** and press **Generate access token**. Put it in `META_ACCESS_TOKEN`.
 3. Open **Test events** and copy the code that starts with `TEST` into `META_TEST_EVENT_CODE`.
+
+   ```ini Example of .env.local
+   NEXT_PUBLIC_META_PIXEL_ID=123456789012345
+   META_ACCESS_TOKEN=EAA...
+   META_TEST_EVENT_CODE=TEST12345
+   ```
+
 4. Run `npm run check`. A `PageView` should appear under **Test events**.
 5. Now act like a customer: open your site, accept cookies, sign up with a new account and buy with the test card. You should see these arrive:
 
@@ -295,6 +378,12 @@ Something missing? The **Setup** button on your own computer lists every event a
 Recordings of what visitors do, error reports and A/B tests.
 
 1. Make an account at [posthog.com](https://posthog.com) and pick the US or the EU. Under **Settings > Project**, copy the project token into `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`. It starts with `phc_`. If you picked the EU, also set `NEXT_PUBLIC_POSTHOG_HOST` to `https://eu.i.posthog.com`.
+
+   ```ini Example of .env.local
+   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=phc_...
+   NEXT_PUBLIC_POSTHOG_HOST=
+   ```
+
 2. In the same settings, make sure **Session replay** is on.
 3. Open your site, accept cookies and click around. You should show up under **Activity** within a minute.
 
@@ -325,11 +414,30 @@ Cloudflare Turnstile keeps bots from making fake accounts.
 
 ---
 
+# What it costs
+
+Prices from December 2026. They change, so check the links.
+
+| | Free | Paid |
+| --- | --- | --- |
+| [Vercel](https://vercel.com/pricing) puts your site online | Only for projects that don't make money | $20 a month. [Their terms](https://vercel.com/legal/terms) ask for this before you charge customers. |
+| [Supabase](https://supabase.com/pricing) runs login and data | 2 projects, which pause after a week without use | From $25 a month |
+| A domain | | Usually $10 to $20 a year |
+| [Stripe](https://stripe.com/pricing) takes payments | No monthly fee | 2.9% + 30¢ for each US card payment, plus 0.7% because it's a subscription |
+| [Resend](https://resend.com/pricing) sends emails | 3,000 a month, up to 100 a day | From $20 a month |
+| [Claude](https://claude.com/pricing) writes the ad scripts | | About 12¢ a script at most |
+| [PostHog](https://posthog.com/pricing) does A/B tests and recordings | 1 million events and 5,000 recordings a month | Pay for what you use |
+| Google Analytics, Meta tracking, Turnstile | Free | |
+
 # Build your own feature
 
 The ad writer shows how the pieces fit together: a page, an AI call, a monthly limit for each plan, and a table where people only see their own rows. To swap it for your idea, tell your AI:
 
 > Replace the ad script writer with [your idea]. Keep the login, the limits for each plan and the access rules. Follow AGENTS.md.
+
+The more you say about who uses it and what they get, the better it turns out. For Barkbook, that could be:
+
+> Replace the ad script writer with a reminder writer for dog groomers. They pick a customer, a dog and an appointment time, and Claude writes a friendly text message to send. Save the messages so they can reuse them. Free gets 10 a month and Pro gets 500. Keep the login, the limits for each plan and the access rules. Follow AGENTS.md.
 
 If your idea needs a new table, the AI writes a new file in `supabase/migrations`. Run it in Supabase the same way as in step 3, then run `npm run check`.
 
