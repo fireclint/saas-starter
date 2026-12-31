@@ -1,0 +1,8 @@
+# Local Supabase state
+.branches
+.temp
+
+# Secrets
+.env
+.env.*
+signing_keys.json

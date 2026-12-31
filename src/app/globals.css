@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* =============================================================================
+   Your colors
+   Each line is light-dark(light mode color, dark mode color).
+   Change --primary to your brand color. Buttons, links and highlights follow it.
+   If your brand color is light, make --primary-foreground dark so text stays readable.
+   ============================================================================= */
+:root {
+  color-scheme: light dark;
+
+  --primary: light-dark(#16181d, #f4f5f7);
+  --primary-foreground: light-dark(#ffffff, #16181d);
+
+  --background: light-dark(#ffffff, #101216);
+  --foreground: light-dark(#16181d, #f0f1f4);
+  --card: light-dark(#ffffff, #171a20);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary: light-dark(#eef0f3, #242830);
+  --secondary-foreground: var(--foreground);
+  --muted: light-dark(#f5f6f8, #1b1e25);
+  --muted-foreground: light-dark(#5a6070, #a3a9b6);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: light-dark(#c4281c, #ff8a7f);
+  --border: light-dark(#e2e5ea, #2b3039);
+  --input: light-dark(#c9ced6, #3b414d);
+  --ring: light-dark(#6d7485, #8a91a1);
+
+  /* How round the corners are. */
+  --radius: 0.5rem;
+
+  /* The green behind placeholder text, and the ink on top of it. */
+  --green-screen: #00b140;
+  --green-screen-ink: #04190b;
+}
+
+/* "theme" in src/config/site.ts picks one of these. */
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@custom-variant dark {
+  &:is([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:is([data-theme="auto"] *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section-heading {
+  @apply text-4xl leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl;
+}
+@utility nav-link {
+  @apply inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground;
+}
+
+@utility usage-bar {
+  @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-secondary;
+  &::-webkit-progress-bar {
+    background: transparent;
+  }
+  &::-webkit-progress-value {
+    background: var(--primary);
+    border-radius: 999px;
+  }
+  &::-moz-progress-bar {
+    background: var(--primary);
+    border-radius: 999px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   Placeholders: [[text in double brackets]] gets painted green, left to right.
+   ----------------------------------------------------------------------------- */
+.placeholder-text {
+  padding-inline: 0.14em;
+  color: var(--green-screen-ink);
+  background: linear-gradient(var(--green-screen), var(--green-screen)) no-repeat 0 60% / 100%
+    var(--paint-height, 100%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: paint 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s backwards;
+}
+/* Big headings have tight lines, so their paint is shorter and never covers the line above. */
+:is(h1, h2) .placeholder-text {
+  --paint-height: 80%;
+}
+@keyframes paint {
+  from {
+    background-size: 0 var(--paint-height, 100%);
+    color: currentColor;
+  }
+}
+
+/* While the A/B test picks a headline, keep it hidden, but never longer than this. */
+.headline-waiting {
+  animation: headline-show 0s 0.8s both;
+}
+@keyframes headline-show {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

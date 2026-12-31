@@ -1,0 +1,55 @@
+{
+  // Settings for running Supabase on your own computer with Docker (`npm run db:start`).
+  // You do NOT need this to use the starter. A free project on supabase.com works too,
+  // and that is what SETUP.md walks you through.
+  //
+  // Do not run `supabase config push`. It would copy the localhost values below
+  // onto your live project and break its login emails.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "saas-starter",
+
+  "api": {
+    // New tables stay private until a migration grants access on purpose.
+    "auto_expose_new_tables": false
+  },
+
+  "db": {
+    "major_version": 17,
+    "seed": { "enabled": false }
+  },
+
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "25MiB"
+  },
+
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/**"],
+    "minimum_password_length": 8,
+
+    "rate_limit": {
+      "sign_in_sign_ups": 200,
+      "token_verifications": 200
+    },
+
+    "email": {
+      "enabled": true,
+      // Same as a real Supabase project: people confirm their email before logging in.
+      // Locally, every email lands in Mailpit at http://localhost:54324.
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "template": {
+        "confirmation": {
+          "subject": "Confirm your email",
+          "content_path": "./supabase/templates/confirm-signup.html"
+        },
+        "recovery": {
+          "subject": "Reset your password",
+          "content_path": "./supabase/templates/reset-password.html"
+        }
+      }
+    }
+  }
+}
